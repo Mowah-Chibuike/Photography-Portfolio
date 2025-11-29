@@ -1,0 +1,742 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+/* 
+html {
+  width: 100%;
+  overflow-x: hidden;
+} */
+
+:root {
+  --bg-color: rgba(255, 255, 255, 1);
+  --bg-color-variant: rgba(246, 246, 246, 1);
+  --overlay: rgba(0, 0, 0, 1);
+  --text-input: rgba(242, 242, 242, 1);
+  --text-input-empty: rgba(234, 232, 233, 1);
+  --btn-background: rgba(49, 152, 115, 1);
+  --heading-border: rgba(49, 152, 115, 1);
+  --text-white: rgba(255, 255, 255, 1);
+  --header-color: rgba(51, 51, 51, 1);
+  --p-color: rgba(133, 133, 133, 1);
+}
+
+[data-theme="dark"] {
+  --bg-color: rgba(26, 26, 26, 1);
+  --bg-color-variant: rgba(18, 20, 19, 1);
+  --header-color: rgba(255, 255, 255, 1);
+  --p-color: rgba(255, 255, 255, 1);
+}
+
+@font-face {
+  font-family: "Waltograph";
+  src: url("assets/fonts/waltograph/waltographUI.ttf") format("truetype"),
+    url("assets/fonts/waltograph/WaltographUI.woff") format("woff"),
+    url("assets/fonts/waltograph/WaltographUI.woff2") format("woff2");
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Quicksand";
+  src: url("assets/fonts/quicksand/Quicksand.ttf") format("truetype"),
+    url("assets/fonts/quicksand/Quicksand.woff") format("woff"),
+    url("assets/fonts/quicksand/Quicksand.woff2") format("woff2");
+  font-weight: 300 700;
+  font-style: normal;
+}
+
+body {
+  width: 100%;
+  overflow-x: hidden;
+  background-color: var(--bg-color);
+  font-size: 16px;
+  font-family: "Quicksand", sans-serif;
+}
+
+h2,
+h3 {
+  color: var(--header-color);
+}
+
+h2 {
+  font-size: 1.7rem;
+}
+
+p {
+  color: var(--p-color);
+  font-weight: 400;
+}
+
+.hero {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  color: var(--text-white);
+  text-align: center;
+  background: var(--overlay);
+  background-image: url("assets/images/Hero_Background.png");
+  background-size: cover;
+  background-clip: border-box;
+  padding: 3.5rem 5rem;
+}
+
+.hero .center-grp {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  margin-block: auto;
+}
+
+.profile {
+  width: 9rem;
+  height: 9rem;
+}
+
+.hero h2 {
+  font-size: 2.5rem;
+  margin-block: 0.75rem;
+  color: var(--text-white);
+}
+
+.hero p {
+  font-size: 1.25rem;
+  width: min(800px, 90%);
+  /* font-weight: 300; */
+  color: var(--text-white);
+}
+
+.nav {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.socials {
+  display: flex;
+  gap: 0.9rem;
+}
+
+.buttons {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1.5rem;
+  margin-block-start: 1.5rem;
+}
+
+.btn,
+.btn-variant {
+  padding: 1.35rem 5rem;
+  font-family: "Quicksand", sans-serif;
+  font-weight: 600;
+  font-size: 1.05rem;
+  border-radius: 5px;
+  border: none;
+  color: var(--text-white);
+  cursor: pointer;
+}
+
+.btn {
+  background-color: var(--btn-background);
+}
+
+.btn-variant {
+  background-color: transparent;
+  border: 1.5px solid var(--text-white);
+}
+
+.fun-facts {
+  width: 100%;
+  padding: 4.5rem 5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: var(--header-color);
+}
+
+.fun-facts p {
+  color: var(--p-color);
+}
+
+.facts {
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  width: 80%;
+  gap: 2rem;
+  margin-block-start: 4.5rem;
+}
+
+.facts > * {
+  flex: 1;
+  flex-basis: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 1.2rem;
+}
+
+.facts > * p {
+  width: 80%;
+  display: block;
+}
+
+.green_bar {
+  display: block;
+  width: 5.3ch;
+  height: 3px;
+  background-color: var(--heading-border);
+  margin-inline: auto;
+  margin-top: 1rem;
+  border: none;
+  border-radius: 2px;
+}
+
+.portfolio {
+  width: 100%;
+  padding-block: 3.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: var(--header-color);
+  background-color: var(--bg-color-variant);
+}
+
+.portfolio h2 {
+  margin-block-end: 3.5rem;
+}
+
+.portfolio .work {
+  display: flex;
+}
+
+.portfolio .work > * {
+  /* flex-basis: 100%; */
+  width: 50%;
+}
+
+.work .img-container > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 0 0;
+}
+
+.work .content {
+  padding: 5rem 4rem 4.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.work .content > p {
+  margin-block: 2.5rem;
+  width: 85%;
+}
+
+.icons {
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-start;
+  gap: 2.5rem;
+  margin-block-end: 3rem;
+}
+
+.icons-container {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.icons-container p {
+  font-size: 0.85rem;
+  font-weight: 300;
+}
+
+.content.bottom {
+  padding: 4.5rem 4rem 5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: center;
+  text-align: right;
+}
+
+.collections {
+  width: 100%;
+  padding: 4.5rem 5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: var(--header-color);
+  text-align: center;
+}
+
+.collections p {
+  width: 45%;
+  margin-block: 2.5rem;
+}
+
+.collections .icons-collections {
+  width: 100%;
+  display: flex;
+  justify-content: space-evenly;
+  align-items: center;
+}
+
+.quote {
+  width: 100%;
+  padding: 4.5rem 5rem 5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: var(--text-white);
+  text-align: center;
+  background: var(--overlay);
+  background-image: url("assets/images/quote_background.png");
+  background-size: cover;
+  background-position: center center;
+  background-clip: border-box;
+  background-repeat: no-repeat;
+}
+
+.quote-icon-container {
+  width: 5.6rem;
+  height: 5.6rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: var(--btn-background);
+  border-radius: 50%;
+}
+
+.quote > p {
+  color: var(--text-white);
+}
+
+.quote > p:first-of-type {
+  font-size: 2rem;
+  font-weight: 400;
+  width: 70%;
+  margin-block: 3.5rem 4rem;
+}
+
+.quote > p:last-of-type {
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.contact {
+  width: 100%;
+  padding: 4.5rem 5rem 5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.contact p {
+  width: 40%;
+  margin-block: 1.5rem 4rem;
+}
+
+.contact form {
+  width: 75%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding-inline: 3rem;
+  gap: 1.75rem;
+}
+
+.contact form input,
+.contact form textarea {
+  width: 100%;
+  border: none;
+  border-radius: 2px;
+  font-family: "Quicksand", sans-serif;
+  font-size: 1rem;
+  font-weight: 300;
+  color: var(--p-color);
+  background-color: var(--text-input);
+  padding: 1.5rem;
+  line-height: 90%;
+}
+
+.contact form textarea {
+  resize: none;
+  height: 200px;
+}
+
+.contact form input:placeholder-shown,
+.contact form textarea:placeholder-shown {
+  background-color: var(--text-input-empty);
+}
+
+::placeholder {
+  font-size: 0.75rem;
+  color: var(--p-color);
+}
+
+.footer {
+  width: 100%;
+  padding-block-end: 6rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: var(--header-color);
+}
+
+.footer-container {
+  width: 80%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  border-top: 0.5px solid rgba(133, 133, 133, 0.5);
+  padding-block-start: 2rem;
+  gap: 1.3rem;
+}
+
+.footer .text {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1ch;
+}
+
+.footer .text p {
+  color: var(--header-color);
+}
+
+@media screen and (max-width: 600px) {
+  body {
+    font-size: 14px;
+    width: 100%;
+    overflow-x: hidden;
+  }
+
+  h2 {
+    font-size: 1.2rem;
+  }
+
+  .hero {
+    height: auto;
+    min-height: unset;
+    position: relative;
+    padding: 1.5rem 1rem 3rem;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .nav {
+    justify-content: center;
+    align-items: center;
+    margin-block-end: 2.5rem;
+  }
+
+  .nav .socials {
+    position: absolute;
+    top: 40%;
+    right: 2rem;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .profile {
+    width: 5rem;
+    height: 5rem;
+  }
+
+  .hero h2 {
+    font-size: 1.8rem;
+  }
+
+  .hero p {
+    font-size: 0.85rem;
+  }
+
+  .buttons {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.95rem;
+    padding: 0px;
+  }
+
+  .btn,
+  .btn-variant {
+    padding: 0.5rem 1.5rem;
+    font-weight: 500;
+    font-size: 0.75rem;
+    border-radius: 5px;
+  }
+
+  .fun-facts {
+    width: 100%;
+    padding: 2.5rem 1rem;
+  }
+
+  .facts {
+    width: 100%;
+    flex-direction: column;
+    gap: 2rem;
+    margin-block-start: 2.5rem;
+  }
+
+  .facts > * {
+    gap: 0.95rem;
+  }
+
+  .portfolio .content h3 {
+    font-size: 1rem;
+    margin: 0;
+    color: var(--text-white);
+  }
+
+  .portfolio .content p {
+    margin-block: 0.75rem;
+    color: var(--text-white);
+    font-size: 0.75rem;
+  }
+
+  .collections {
+    padding: 2.5rem 1rem;
+  }
+
+  .collections p {
+    width: 100%;
+  }
+
+  .collections .icons-collections {
+    overflow-x: scroll;
+    width: 100%;
+  }
+
+  .collections .icons-collections > img {
+    width: 2.6rem;
+    height: 2.6rem;
+  }
+
+  .quote {
+    padding: 3.5rem 1rem;
+  }
+
+  .quote p:first-of-type {
+    width: 100%;
+    font-size: 1.2rem;
+    margin-block: 1.5rem;
+  }
+
+  .contact {
+    padding: 2.5rem 1rem;
+  }
+
+  .contact p {
+    width: 100%;
+  }
+
+  .contact form {
+    width: 100%;
+    padding: 0;
+  }
+
+  .contact form input,
+  .contact form textarea {
+    font-size: 0.85rem;
+    padding: 1rem;
+  }
+
+  .footer {
+    padding: 3.5rem 1rem;
+  }
+
+  .footer .text {
+    font-size: 0.85rem;
+    flex-wrap: wrap;
+  }
+}
+
+@media screen and (min-width: 600px) and (max-width: 696px) {
+  .btn,
+  .btn-variant {
+    padding-inline: 3.5rem;
+    font-weight: 600;
+    font-size: 0.95rem;
+    border-radius: 5px;
+  }
+
+  .hero p {
+    font-size: 1.1rem;
+  }
+
+  .fun-facts .facts {
+    width: 100%;
+  }
+
+  .portfolio .content h3 {
+    font-size: 1.5rem;
+    margin: 0;
+    color: var(--text-white);
+  }
+
+  .portfolio .content p {
+    margin-block: 0.75rem;
+    color: var(--text-white);
+    font-size: 0.75rem;
+  }
+
+  .collections p {
+    width: 100%;
+  }
+
+  .collections .icons-collections {
+    width: 100%;
+    justify-content: space-evenly;
+  }
+
+  .collections .icons-collections > img {
+    width: 3.5rem;
+    height: 3.5rem;
+  }
+
+  .quote p:first-of-type {
+    width: 100%;
+    font-size: 1.5rem;
+  }
+
+  .contact p {
+    width: 100%;
+  }
+
+  .contact form {
+    width: 100%;
+    padding: 0;
+  }
+}
+
+@media screen and (max-width: 900px) {
+  .green_bar {
+    margin-block-start: 1rem;
+  }
+  .portfolio {
+    width: 100%;
+  }
+
+  .portfolio h2 {
+    margin-block-end: 1.5rem;
+  }
+
+  .portfolio .work {
+    position: relative;
+    width: 100%;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .img-container {
+    flex: 1;
+    position: relative;
+  }
+
+  .overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 10;
+    background: rgba(0, 0, 0, 0.6);
+  }
+
+  .img-container > img {
+    width: 100%;
+  }
+
+  .portfolio .content {
+    padding: 0px;
+    width: 100%;
+    position: absolute;
+    z-index: 1000;
+    top: 0;
+    right: 0;
+    height: 100%;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    gap: 0rem;
+  }
+
+  .portfolio .content h3 {
+    font-size: 1.5rem;
+    margin: 0;
+    color: var(--text-white);
+  }
+
+  .portfolio .content p {
+    margin-block: 0.75rem;
+    color: var(--text-white);
+    font-size: 0.95rem;
+  }
+
+  .portfolio .content .icons {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+    margin: 0;
+  }
+
+  .quote p:first-of-type {
+    width: 100%;
+  }
+
+  .contact p {
+    width: 80%;
+  }
+
+  .contact form {
+    width: 80%;
+  }
+}
+
+@media screen and (max-width: 350px) {
+  .work .content {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .portfolio .content h3 {
+    font-size: 1rem;
+    margin: 0;
+    color: var(--text-white);
+  }
+
+  .work .content > p {
+    margin-block: 0.75rem;
+    color: var(--text-white);
+    font-size: 0.75rem;
+    width: 100%;
+  }
+}

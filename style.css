@@ -1,0 +1,359 @@
+/* ================================
+   GLOBAL STYLES
+=================================== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --bg-color: #fff;
+  --bg-alt: #f6f6f6;
+  --overlay: rgba(0, 0, 0, 0.75);
+  --text-input: #f2f2f2;
+  --text-input-empty: #eae8e9;
+  --btn-bg: #319873;
+  --header: #333;
+  --text: #858585;
+  --white: #fff;
+  --accent: #319873;
+}
+
+[data-theme="dark"] {
+  --bg-color: #1a1a1a;
+  --bg-alt: #121413;
+  --header: #fff;
+  --text: #fff;
+}
+
+body {
+  font-family: "Quicksand", sans-serif;
+  background: var(--bg-color);
+  color: var(--text);
+  line-height: 1.6;
+  font-size: clamp(14px, 2vw, 16px);
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+h2,
+h3 {
+  color: var(--header);
+}
+
+h2 {
+  font-size: clamp(1.6rem, 4vw, 2.3rem);
+  text-align: center;
+}
+
+p {
+  font-weight: 400;
+}
+
+/* Shared utility */
+.green_bar {
+  width: 60px;
+  height: 3px;
+  background: var(--accent);
+  margin: 1rem auto 0;
+  border-radius: 2px;
+}
+
+/* ================================
+   HERO SECTION
+=================================== */
+
+.hero {
+  width: 100%;
+  min-height: 100vh;
+  color: var(--white);
+  text-align: center;
+  background-image: url("assets/images/Hero_Background.png");
+  background-size: cover;
+  background-position: center;
+  padding: clamp(1.5rem, 5vw, 4rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.nav .socials {
+  display: flex;
+  gap: 0.8rem;
+}
+
+.profile {
+  width: clamp(70px, 20vw, 150px);
+  height: auto;
+  margin: 1rem 0;
+}
+
+.hero h2 {
+  font-size: clamp(1.8rem, 5vw, 3rem);
+  margin-bottom: 0.8rem;
+}
+
+.hero p {
+  font-size: clamp(0.9rem, 2vw, 1.3rem);
+  width: min(90%, 700px);
+  margin-inline: auto;
+}
+
+.buttons {
+  margin-top: 1.5rem;
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.btn,
+.btn-variant {
+  padding: clamp(0.7rem, 2vw, 1.3rem) clamp(1.5rem, 4vw, 4rem);
+  border-radius: 5px;
+  border: none;
+  font-weight: 600;
+  font-size: clamp(0.8rem, 2vw, 1rem);
+  cursor: pointer;
+}
+
+.btn {
+  background: var(--btn-bg);
+  color: var(--white);
+}
+
+.btn-variant {
+  background: transparent;
+  border: 2px solid var(--white);
+  color: var(--white);
+}
+
+/* ================================
+   FUN FACTS SECTION
+=================================== */
+
+.fun-facts {
+  padding: clamp(2rem, 6vw, 4rem);
+  text-align: center;
+}
+
+.facts {
+  margin-top: 3rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+  justify-content: center;
+}
+
+.facts > div {
+  width: clamp(220px, 40%, 300px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+/* ================================
+   PORTFOLIO SECTION
+=================================== */
+
+.portfolio {
+  background: var(--bg-alt);
+  padding: clamp(2rem, 6vw, 4rem) 0;
+  text-align: center;
+}
+
+.portfolio .work {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 3rem;
+}
+
+.portfolio .work .img-container {
+  width: 100%;
+}
+
+.portfolio .content {
+  padding: clamp(1.5rem, 4vw, 3rem);
+  text-align: left;
+}
+
+.portfolio .content p {
+  margin-block: 1.5rem;
+}
+
+.icons {
+  display: flex;
+  gap: 2rem;
+  margin-bottom: 1.5rem;
+}
+
+.icons-container {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.icons-container p {
+  font-size: 0.85rem;
+}
+
+/* Desktop layout */
+@media (min-width: 850px) {
+  .portfolio .work {
+    flex-direction: row;
+  }
+
+  .portfolio .work > * {
+    width: 50%;
+  }
+
+  .content.bottom {
+    text-align: right;
+    align-items: flex-end;
+  }
+}
+
+/* ================================
+   COLLECTIONS
+=================================== */
+
+.collections {
+  padding: clamp(2rem, 6vw, 4rem);
+  text-align: center;
+}
+
+.collections p {
+  width: min(90%, 550px);
+  margin: 1.5rem auto 2.5rem;
+}
+
+.icons-collections {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+  justify-content: center;
+}
+
+.icons-collections img {
+  width: clamp(40px, 8vw, 70px);
+}
+
+/* ================================
+   QUOTE
+=================================== */
+
+.quote {
+  background-image: url("assets/images/quote_background.png");
+  background-size: cover;
+  background-position: center;
+  color: var(--white);
+  text-align: center;
+  padding: clamp(2rem, 6vw, 4rem);
+}
+
+.quote-icon-container {
+  width: clamp(60px, 10vw, 90px);
+  height: clamp(60px, 10vw, 90px);
+  background: var(--btn-bg);
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: auto;
+}
+
+.quote > p:first-of-type {
+  font-size: clamp(1.2rem, 4vw, 2rem);
+  width: min(90%, 600px);
+  margin: 2rem auto;
+}
+
+.quote > p:last-of-type {
+  font-weight: 700;
+  font-size: clamp(1rem, 2vw, 1.3rem);
+}
+
+/* ================================
+   CONTACT
+=================================== */
+
+.contact {
+  padding: clamp(2rem, 6vw, 4rem);
+  text-align: center;
+}
+
+.contact p {
+  width: min(90%, 500px);
+  margin: 1rem auto 2.5rem;
+}
+
+.contact form {
+  width: min(90%, 600px);
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.contact input,
+.contact textarea {
+  width: 100%;
+  background: var(--text-input);
+  border: none;
+  border-radius: 4px;
+  padding: 1rem;
+  font-family: inherit;
+  font-size: 1rem;
+}
+
+textarea {
+  height: 160px;
+  resize: none;
+}
+
+/* ================================
+   FOOTER
+=================================== */
+
+.footer {
+  padding: 2rem 0 5rem;
+  text-align: center;
+}
+
+.footer-container {
+  border-top: 1px solid rgba(133, 133, 133, 0.4);
+  padding-top: 1.5rem;
+  width: min(90%, 900px);
+  margin: auto;
+}
+
+.footer .socials {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+}
+
+.footer .text {
+  margin-top: 1rem;
+  display: flex;
+  gap: 0.75rem;
+  justify-content: center;
+  align-items: center;
+}
+
+.footer .text p {
+  color: var(--header);
+}
